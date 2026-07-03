@@ -1,28 +1,45 @@
 package bootcamp.hibernate_practical.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
+import jakarta.validation.constraints.Size;
 
 @Entity
-@NoArgsConstructor
+@Table(
+        name = "books",
+
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_title_author",
+                        columnNames = {"title", "author"}
+                )
+        }
+)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-@RequiredArgsConstructor
 @Data
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
+    @Size(min = 2, max = 155, message = "Title must be between 2 and 155 characters")
     private String title;
+
+
+    @Column(nullable = false)
+    @Size(min = 2, max = 155, message = "Author name must be between 2 and 155 characters")
     private String author;
+
+    @Column(nullable = false, length = 50)
     private String genre;
+
+
+    @Column(nullable = false)
     private int publicationYear;
+
+    @Column(nullable = false)
     private boolean available;
 
     public Book(String title, String author, String genre, int publicationYear, boolean available) {
@@ -33,3 +50,5 @@ public class Book {
         this.available = available;
     }
 }
+
+

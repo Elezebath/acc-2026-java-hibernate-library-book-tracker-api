@@ -5,6 +5,8 @@ import bootcamp.hibernate_practical.dto.CreateBookRequest;
 import bootcamp.hibernate_practical.dto.UpdateBookRequest;
 import bootcamp.hibernate_practical.entity.Book;
 import bootcamp.hibernate_practical.repository.BookRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,6 +14,8 @@ import java.util.List;
 @Service
 public class BookService {
     private final BookRepository bookRepository;
+    // logger
+    private static final Logger logger = LoggerFactory.getLogger(BookService.class);
 
     public BookService(BookRepository bookRepository) {
         this.bookRepository = bookRepository;
@@ -26,50 +30,66 @@ public class BookService {
                 true
         );
         Book savedBook = bookRepository.save(book);
+        logger.info("Created new book entry.");
         return mapToResponse(savedBook);
     }
 
     public List<BookResponse> getAllBooks() {
-        // TODO:
         // Fetch all books from the repository
+        List<Book> books = bookRepository.findAll();
         // Convert each Book entity into BookResponse DTO
-        // Return the list
-        return null;
+        return books.stream().map(this::mapToResponse).toList();
     }
 
     public BookResponse getBookById(Long id) {
-        // TODO
         // Find the book by its ID
         // Throw RuntimeException if not found
+        Book book = bookRepository.findById(id).orElseThrow(() -> new RuntimeException("Book not found with id: " + id));
+
         // Convert the entity to BookResponse
-        return null;
+        return mapToResponse(book);
     }
 
     public BookResponse updateBook(Long id, UpdateBookRequest request) {
-        // TODO
         // Find existing book
+        Book book = bookRepository.findById(id).orElseThrow(() -> new RuntimeException("Book not found with id: " + id));
         // Update its fields
+        book.setAuthor(request.getAuthor());
+        book.setTitle(request.getTitle());
+        book.setGenre(request.getGenre());
+        book.setPublicationYear(request.getPublicationYear());
+        book.setAvailable(request.getAvailable());
         // Save the updated entity
+        Book updatedBook = bookRepository.save(book);
+        logger.info("Updated book entry.");
         // Convert to BookResponse
-        return null;
+        return mapToResponse(updatedBook);
     }
 
     public void deleteBook(Long id) {
-        // TODO
+        logger.info("Deleting book entry.");
+        bookRepository.deleteById(id);
     }
 
     public List<BookResponse> findByAuthor(String author) {
-        // TODO
-        return null;
+        return bookRepository.findByAuthor(author).stream().map(this::mapToResponse).toList();
     }
 
     public List<BookResponse> findAvailableBooks(){
-        // TODO
-        return null;
+        return bookRepository.findByAvailableTrue().stream().map(this::mapToResponse).toList();
     }
 
     private BookResponse mapToResponse(Book book) {
-        // TODO: map Book to BookResponse
+        if (book != null) {
+            return BookResponse.builder()
+                    .id(book.getId())
+                    .title(book.getTitle())
+                    .author(book.getAuthor())
+                    .genre(book.getGenre())
+                    .publicationYear(book.getPublicationYear())
+                    .available(book.isAvailable())
+                    .build();
+        }
         return null;
     }
 }

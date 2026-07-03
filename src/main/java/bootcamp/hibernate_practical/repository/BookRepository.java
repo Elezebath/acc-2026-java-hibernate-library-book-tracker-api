@@ -8,6 +8,8 @@ import java.util.List;
 
 @Repository
 public interface BookRepository extends JpaRepository<Book, Long> {
-    //TODO: add a method for finding books by author
+    // add a method for finding books by author
+    List<Book> findByAuthor(String author);
+    //add a method for finding available books
     List<Book> findByAvailableTrue();
 }

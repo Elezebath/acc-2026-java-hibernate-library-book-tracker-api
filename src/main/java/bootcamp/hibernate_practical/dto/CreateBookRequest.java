@@ -1,11 +1,24 @@
 package bootcamp.hibernate_practical.dto;
 
-import lombok.Getter;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Getter
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class CreateBookRequest {
+    @NotBlank(message = "Title is required")
     private String title;
+
+    @NotBlank(message = "Author is required")
     private String author;
+
+    @NotBlank(message = "Genre is required")
     private String genre;
-    private int publicationYear;
+
+    @NotNull(message = "Publication year is required")
+    private Integer publicationYear;
 }
