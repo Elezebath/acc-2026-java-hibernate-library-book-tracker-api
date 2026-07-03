@@ -6,14 +6,7 @@ import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(
-        name = "books",
-
-        uniqueConstraints = {
-                @UniqueConstraint(
-                        name = "uk_title_author",
-                        columnNames = {"title", "author"}
-                )
-        }
+        name = "books"
 )
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
