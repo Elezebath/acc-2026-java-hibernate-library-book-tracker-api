@@ -4,13 +4,16 @@ import bootcamp.hibernate_practical.dto.BookResponse;
 import bootcamp.hibernate_practical.dto.CreateBookRequest;
 import bootcamp.hibernate_practical.dto.UpdateBookRequest;
 import bootcamp.hibernate_practical.service.BookService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/books")
@@ -23,7 +26,7 @@ public class BookController {
     }
 
     @PostMapping
-    public BookResponse createBook(@RequestBody CreateBookRequest createBookRequest) {
+    public BookResponse createBook(@Valid @RequestBody CreateBookRequest createBookRequest) {
         return bookService.createBook(createBookRequest);
     }
 
@@ -38,7 +41,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public BookResponse updateBook(@PathVariable @Positive @NotNull Long id, @RequestBody UpdateBookRequest updateBookRequest) {
+    public BookResponse updateBook(@PathVariable @Positive @NotNull Long id, @Valid @RequestBody UpdateBookRequest updateBookRequest) {
         return bookService.updateBook(id, updateBookRequest);
     }
 
@@ -55,6 +58,18 @@ public class BookController {
     @GetMapping("/available")
     public List<BookResponse> getAvailableBooks() {
         return bookService.findAvailableBooks();
+    }
+
+    @GetMapping("/published-after/{year}")
+    public List<BookResponse> getBooksByPublicationYearGreaterThan(@PathVariable @Positive int year) {
+        return bookService.findByPublicationYearGreaterThan(year);
+    }
+
+    @GetMapping("/count")
+    public Map<String, Long> getTotalBookCount() {
+        Map<String, Long> response = new HashMap<>();
+        response.put("total", bookService.getTotalBookCount());
+        return response;
     }
 
 }

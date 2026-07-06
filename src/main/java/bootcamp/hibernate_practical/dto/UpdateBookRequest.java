@@ -12,9 +12,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UpdateBookRequest {
     @NotBlank(message = "Title is required")
+    @Size(min = 2, max = 155, message = "Title must be between 2 and 155 characters")
     private String title;
 
     @NotBlank(message = "Author is required")
+    @Size(min = 2, max = 155, message = "Author must be between 2 and 155 characters")
     private String author;
 
     @NotBlank(message = "Genre is required")

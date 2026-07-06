@@ -12,4 +12,8 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     List<Book> findByAuthor(String author);
     //add a method for finding available books
     List<Book> findByAvailableTrue();
+    // add a method for finding books published after a certain year
+    List<Book> findByPublicationYearGreaterThan(int year);
 }
+
+
